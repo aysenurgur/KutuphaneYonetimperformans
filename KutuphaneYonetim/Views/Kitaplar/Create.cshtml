@@ -1,0 +1,77 @@
+﻿@model KutuphaneYonetim.Models.Kitap
+
+@{
+    ViewData["Title"] = "Kitap Ekle";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Yeni Kitap Ekle</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="KitapAd" class="control-label fw-bold"></label>
+                            <input asp-for="KitapAd" class="form-control" placeholder="Kitap adını giriniz" />
+                            <span asp-validation-for="KitapAd" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="YazarAd" class="control-label fw-bold"></label>
+                            <input asp-for="YazarAd" class="form-control" placeholder="Yazar adını giriniz" />
+                            <span asp-validation-for="YazarAd" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Tur" class="control-label fw-bold"></label>
+                                <input asp-for="Tur" class="form-control" placeholder="Roman, Tarih vb." />
+                                <span asp-validation-for="Tur" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="SayfaSayisi" class="control-label fw-bold"></label>
+                                <input asp-for="SayfaSayisi" class="form-control" type="number" />
+                                <span asp-validation-for="SayfaSayisi" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="BasimYili" class="control-label fw-bold"></label>
+                                <input asp-for="BasimYili" class="form-control" type="number" />
+                                <span asp-validation-for="BasimYili" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Yayinevi" class="control-label fw-bold"></label>
+                                <input asp-for="Yayinevi" class="form-control" />
+                                <span asp-validation-for="Yayinevi" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="control-label fw-bold">Kapak Resmi</label>
+                            <input type="file" name="kapakDosyasi" class="form-control" accept="image/*" />
+                            <small class="text-muted">Maksimum dosya boyutu: 2MB</small>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">Kaydet</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Listeye Dön</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

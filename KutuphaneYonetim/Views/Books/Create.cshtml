@@ -1,0 +1,35 @@
+﻿@model KutuphaneYonetim.Models.Book
+
+<h1>Yeni Kitap Ekle</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <form asp-action="Create" method="post">
+            <div class="form-group mb-2">
+                <label>Kitap Adı</label>
+                <input asp-for="Title" class="form-control" placeholder="Örn: Nutuk" />
+            </div>
+
+            <div class="form-group mb-2">
+                <label>Yazar</label>
+                <input asp-for="Author" class="form-control" placeholder="Örn: Atatürk" />
+            </div>
+
+            <div class="form-group mb-2">
+                <label>Kategori</label>
+                <input asp-for="Category" class="form-control" placeholder="Örn: Tarih, Roman..." />
+            </div>
+
+            <div class="form-group mb-2">
+                <label>Stok Adedi</label>
+                <input asp-for="Stock" class="form-control" type="number" />
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Kaydet" class="btn btn-success w-100" />
+            </div>
+        </form>
+    </div>
+</div>

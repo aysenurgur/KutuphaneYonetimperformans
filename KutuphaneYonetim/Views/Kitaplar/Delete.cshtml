@@ -1,0 +1,30 @@
+﻿@model KutuphaneYonetim.Models.Kitap
+
+@{
+    ViewData["Title"] = "Kitap Sil";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Kitap Silme Onayı</h4>
+                </div>
+                <div class="card-body text-center">
+                    <p class="lead">Bu kitabı silmek istediğinizden emin misiniz?</p>
+                    <div class="alert alert-warning">
+                        <strong>@Model.KitapAd</strong> - @Model.YazarAd
+                    </div>
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger">Evet, Sil</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

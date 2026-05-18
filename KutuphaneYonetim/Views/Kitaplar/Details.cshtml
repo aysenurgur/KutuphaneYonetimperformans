@@ -1,0 +1,47 @@
+﻿@model KutuphaneYonetim.Models.Kitap
+
+@{
+    ViewData["Title"] = "Kitap Detayı";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src="@(string.IsNullOrEmpty(Model.KapakResmi) ? "https://placehold.co/300x400/EEE/666?text=Kapak+Yok" : Model.KapakResmi)"
+                             class="img-fluid rounded-start h-100 w-100" style="object-fit: cover;" alt="@Model.KitapAd">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h3 class="card-title">@Model.KitapAd</h3>
+                            <h5 class="text-muted">@Model.YazarAd</h5>
+                            <hr />
+                            <dl class="row mt-3">
+                                <dt class="col-sm-4">Kitap Türü</dt>
+                                <dd class="col-sm-8">@Model.Tur</dd>
+
+                                <dt class="col-sm-4">Sayfa Sayısı</dt>
+                                <dd class="col-sm-8">@Model.SayfaSayisi</dd>
+
+                                <dt class="col-sm-4">Basım Yılı</dt>
+                                <dd class="col-sm-8">@Model.BasimYili</dd>
+
+                                <dt class="col-sm-4">Yayınevi</dt>
+                                <dd class="col-sm-8">@Model.Yayinevi</dd>
+
+                                <dt class="col-sm-4">Ekleme Tarihi</dt>
+                                <dd class="col-sm-8">@Model.EklenmeTarihi.ToString("dd.MM.yyyy HH:mm")</dd>
+                            </dl>
+                            <div class="mt-4">
+                                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+                                <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

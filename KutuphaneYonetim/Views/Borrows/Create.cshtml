@@ -1,0 +1,69 @@
+﻿@model KutuphaneYonetim.Models.Borrow
+
+@{
+    ViewData["Title"] = "Kitap Ödünç Ver";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-info text-white text-center py-3">
+                    <h4 class="mb-0"><i class="bi bi-person-plus"></i> Kitap Ödünç Verme Formu</h4>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="text-secondary mb-4">Seçili Kitap: <span class="text-dark fw-bold">@ViewBag.BookTitle</span></h5>
+
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        @* Kitap ID'sini gizli gönderiyoruz *@
+                        <input type="hidden" name="BookId" value="@ViewBag.BookId" />
+
+                        <div class="form-group mb-3">
+                            <label class="control-label fw-bold">Öğrenci Adı Soyadı</label>
+                            <input asp-for="StudentName" class="form-control form-control-lg" placeholder="Örn: Ayşe Nur Gür" required />
+                            <span asp-validation-for="StudentName" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="control-label fw-bold">Okul Numarası</label>
+                                    <input asp-for="StudentNumber" class="form-control" placeholder="Örn: 542" required />
+                                    <span asp-validation-for="StudentNumber" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="control-label fw-bold">Sınıfı</label>
+                                    <input asp-for="StudentClass" class="form-control" placeholder="Örn: 11-A" required />
+                                    <span asp-validation-for="StudentClass" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="control-label fw-bold">Ödünç Alma Tarihi</label>
+                            <input asp-for="BorrowDate" class="form-control" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="control-label fw-bold">İade Etmesi Gereken Tarih</label>
+                            <input asp-for="ReturnDate" class="form-control" type="date" />
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-info btn-lg w-100 text-white shadow-sm">
+                                <i class="bi bi-check-circle"></i> İşlemi Tamamla
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light text-center">
+                    <a asp-controller="Books" asp-action="Index" class="btn btn-link text-decoration-none">Vazgeç ve Listeye Dön</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
